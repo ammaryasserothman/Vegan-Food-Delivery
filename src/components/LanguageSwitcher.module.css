@@ -1,0 +1,112 @@
+.container {
+    position: relative;
+    display: inline-block;
+}
+
+.button {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 1.1rem;
+}
+
+.button:hover {
+    background: #f1f5f9;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: 0.5rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    min-width: 160px;
+    z-index: 50;
+    overflow: hidden;
+    transform-origin: top right;
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #475569;
+    transition: background-color 0.2s;
+}
+
+.item:hover {
+    background: #f8fafc;
+    color: var(--primary-green, #2f6f4e);
+}
+
+.item.active {
+    background: #f0fdf4;
+    color: var(--primary-green, #2f6f4e);
+    font-weight: 500;
+}
+
+.countryCode {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.item:hover .countryCode {
+    color: inherit;
+}
+
+.flagAndLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.flagWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 15px;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.flagImage {
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

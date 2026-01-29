@@ -1,0 +1,459 @@
+.pageContainer {
+    min-height: 100vh;
+    display: flex;
+    background-color: #ffffff;
+    font-family: var(--font-body);
+    color: var(--dark-text);
+}
+
+.leftSide {
+    display: none;
+    width: 0;
+    position: relative;
+    background-color: #F8FAF9;
+    /* Very light sage/grey */
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Decor */
+.blob1,
+.blob2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    /* Often smoother than 60px */
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.blob1 {
+    top: -15%;
+    right: -15%;
+    width: 50%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(127, 182, 133, 0.4) 0%, rgba(127, 182, 133, 0) 70%);
+}
+
+.blob2 {
+    bottom: -10%;
+    left: -10%;
+    width: 60%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(47, 111, 78, 0.3) 0%, rgba(47, 111, 78, 0) 70%);
+}
+
+.mainComposition {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 36rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.imageFrameWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    /* More standard landscape often looks professional */
+    margin-bottom: 2.5rem;
+    border-radius: 1.5rem;
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    overflow: hidden;
+}
+
+/* Slider */
+.sliderImage {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    z-index: 0;
+}
+
+.sliderImage.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.sliderOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    z-index: 10;
+    text-align: start;
+}
+
+.sliderContent {
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.5s ease;
+    transition-delay: 0.2s;
+}
+
+.sliderImage.active .sliderContent {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.sliderTitle {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+}
+
+.sliderDesc {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.welcomeText {
+    margin-top: 1rem;
+    max-width: 28rem;
+}
+
+.welcomeTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin-bottom: 0.75rem;
+    font-family: var(--font-heading);
+}
+
+.welcomeDesc {
+    color: #64748b;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* Right Side */
+.rightSide {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    overflow-y: auto;
+    position: relative;
+    /* RTL aware padding */
+    padding-inline: 1.5rem;
+}
+
+.navBar {
+    width: 100%;
+    padding-block: 2rem;
+    padding-inline: 1rem;
+    /* Adjust as per design */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.logo {
+    /* Your existing logo styles should be fine */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.navIcons {
+    display: flex;
+    gap: 1rem;
+}
+
+.formContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 28rem;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+    /* Animation entry */
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.formHeader {
+    margin-bottom: 2.5rem;
+    text-align: start;
+}
+
+.formTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    letter-spacing: -0.03em;
+}
+
+.formDesc {
+    font-size: 1rem;
+    color: #64748b;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* RTL Support is automatic with logical properties if 'dir' is set on html/body */
+/* But explicit overrides might be needed if not fully supported by all browsers intended */
+
+.rememberRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -0.25rem;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkboxInput {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.customCheckbox {
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 4px;
+    background: white;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover state for checkbox */
+.checkboxLabel:hover .customCheckbox {
+    border-color: var(--primary-green);
+}
+
+.checkboxInput:focus-visible+.customCheckbox {
+    box-shadow: 0 0 0 2px var(--warm-beige), 0 0 0 4px var(--primary-green);
+}
+
+.checkboxInput:checked+.customCheckbox {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.checkboxIcon {
+    color: white;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+}
+
+.checkboxInput:checked+.customCheckbox .checkboxIcon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.checkboxText {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.forgotLink {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgotLink:hover {
+    color: #245A3E;
+    text-decoration: underline;
+}
+
+.errorBanner {
+    padding: 0.75rem 1rem;
+    background-color: #FEF2F2;
+    border: 1px solid #FEE2E2;
+    border-radius: 0.5rem;
+    color: #991B1B;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.socialAuth {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.socialDivider {
+    position: relative;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.socialDivider::before,
+.socialDivider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 1.5rem);
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.socialDivider::before {
+    left: 0;
+}
+
+.socialDivider::after {
+    right: 0;
+}
+
+.socialGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.socialBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: white;
+    color: #1e293b;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    /* Button feel */
+}
+
+.socialBtn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.socialBtn:active {
+    transform: translateY(0);
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.9375rem;
+    margin-top: 2.5rem;
+    color: #64748b;
+}
+
+.signupLink {
+    font-weight: 600;
+    color: var(--primary-green);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: inherit;
+    margin-inline-start: 0.25rem;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.signupLink:hover {
+    color: #245A3E;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+    .leftSide {
+        display: flex;
+        width: 50%;
+    }
+
+    .rightSide {
+        width: 50%;
+    }
+
+    .formContainer {
+        max-width: 30rem;
+    }
+}
+
+/* Password toggle focusable styling */
+.passwordToggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.passwordToggle:focus-visible {
+    outline: 3px solid rgba(47, 111, 78, 0.12);
+    box-shadow: 0 0 0 4px rgba(47, 111, 78, 0.12);
+}
+
+/* checkbox focus fallback for broader browser support */
+.checkboxLabel:focus-within .customCheckbox {
+    box-shadow: 0 0 0 2px var(--warm-beige), 0 0 0 4px var(--primary-green);
+}

@@ -1,0 +1,146 @@
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-4px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.inputWrapper {
+    display: flex;
+    flex-direction: column;
+    /* margin-bottom removed to avoid double spacing with flex gap */
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.inputWrapper:focus-within {
+    transform: scale(1.01);
+}
+
+.inputField {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    color: var(--dark-text);
+    background-color: var(--white);
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    outline: none;
+    appearance: none;
+}
+
+.inputField:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(47, 111, 78, 0.15);
+    transform: scale(1.01);
+}
+
+.inputField:disabled {
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.inputField::placeholder {
+    color: #9ca3af;
+}
+
+.iconWrapper {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 1rem;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.rightElementWrapper {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 1rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.inputField.withIcon {
+    padding-inline-start: 3rem;
+}
+
+.inputField.withRightElement {
+    padding-inline-end: 3rem;
+}
+
+.inputField:focus~.iconWrapper {
+    color: var(--primary-green);
+}
+
+.label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+}
+
+.errorText {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    font-weight: 500;
+    margin-left: 0.2rem;
+    animation: slideDown 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hasError {
+    animation: shake 0.4s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.hasError .inputField {
+    border-color: #dc2626;
+}
+
+.hasError .inputField:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+    border-color: #dc2626;
+}
+
+.hasError .iconWrapper {
+    color: #dc2626;
+}

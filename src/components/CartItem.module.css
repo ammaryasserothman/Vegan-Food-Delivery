@@ -1,0 +1,116 @@
+.item {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.imageContainer {
+    margin-right: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.image {
+    object-fit: cover;
+}
+
+.info {
+    flex: 1;
+}
+
+.name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 0.25rem;
+}
+
+.price {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-right: 2rem;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    background: #f9f9f9;
+}
+
+.qtyBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qtyBtn:hover {
+    color: var(--primary-green);
+}
+
+.qtyValue {
+    width: 24px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.removeBtn {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.removeBtn:hover {
+    color: #ff4757;
+}
+
+.total {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-green);
+    min-width: 80px;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .item {
+        flex-wrap: wrap;
+    }
+
+    .controls {
+        order: 3;
+        width: 100%;
+        margin-top: 1rem;
+        justify-content: space-between;
+        margin-right: 0;
+    }
+
+    .total {
+        order: 2;
+    }
+}

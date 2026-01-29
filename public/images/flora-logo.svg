@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Montserrat:wght@600&amp;display=swap');
+      .title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 90px;
+        fill: #2C3E50;
+      }
+
+      .leaf-orange {
+        fill: #E67E22;
+      }
+      .leaf-green {
+        fill: #27AE60;
+      }
+    </style>
+  </defs>
+  
+  <g transform="translate(145, 10)">
+    <!-- Orange Leaf -->
+    <path class="leaf-orange" d="M30,40 Q10,10 40,5 Q55,25 30,40 Z" transform="rotate(-20 30 40)"/>
+    <!-- Green Leaf -->
+    <path class="leaf-green" d="M30,40 Q45,5 75,20 Q55,50 30,40 Z" transform="rotate(5 30 40) translate(0, -5)"/>
+  </g>
+
+  <!-- Text -->
+  <text x="200" y="80" text-anchor="middle" class="title">flora</text>
+</svg>

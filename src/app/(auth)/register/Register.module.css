@@ -1,0 +1,470 @@
+.pageContainer {
+    min-height: 100vh;
+    display: flex;
+    background-color: #ffffff;
+    font-family: var(--font-body);
+    color: var(--dark-text);
+}
+
+.leftSide {
+    display: none;
+    width: 50%;
+    position: relative;
+    background-color: #F0FDFA;
+    /* Teal-ish white */
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Decor */
+.blob1 {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 40%;
+    height: 40%;
+    background: rgba(45, 212, 191, 0.2);
+    /* Teal 400 */
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+}
+
+.blob2 {
+    position: absolute;
+    bottom: -5%;
+    right: -5%;
+    width: 50%;
+    height: 50%;
+    background: rgba(96, 165, 250, 0.2);
+    /* Blue 400 */
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+}
+
+.floatingIcon {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.mainComposition {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 32rem;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.imageFrameWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 28rem;
+    margin: 0 auto 3rem;
+}
+
+.frameShadow {
+    position: absolute;
+    inset: 0;
+    background: white;
+    border-radius: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(13, 148, 136, 0.05);
+    /* Teal shadow */
+    transform: rotate(-6deg);
+}
+
+.frameImage {
+    position: absolute;
+    inset: 0;
+    background: #ccfbf1;
+    border-radius: 3rem;
+    transform: rotate(3deg);
+    overflow: hidden;
+    border: 8px solid white;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.7s ease;
+}
+
+.frameImage:hover {
+    transform: rotate(3deg) scale(1.02);
+}
+
+.sliderImage {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    z-index: 0;
+}
+
+.sliderImage.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.sliderOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    z-index: 10;
+}
+
+.sliderContent {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-delay: 0.3s;
+}
+
+.sliderImage.active .sliderContent {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.sliderTitle {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sliderDesc {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    max-width: 20rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Badge 1 */
+.badge1 {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    animation: float 6s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid #f8fafc;
+}
+
+.badgeIconBox {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #fef3c7;
+    /* Yellow 100 */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d97706;
+    /* Yellow 600 */
+}
+
+/* Badge 2 */
+.badge2 {
+    position: absolute;
+    bottom: -2rem;
+    left: -1rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    animation: floatDelayed 7s ease-in-out infinite;
+    border: 1px solid #f8fafc;
+}
+
+.badgeAvatars {
+    display: flex;
+    margin-left: 0.5rem;
+    /* Offset for overlap */
+    margin-bottom: 0.5rem;
+}
+
+.avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: #e2e8f0;
+    margin-left: -0.5rem;
+    background-size: cover;
+}
+
+.badgeTag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0d9488;
+    /* Teal 600 */
+    background: #f0fdfa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.welcomeText {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.welcomeTitle {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+}
+
+.welcomeDesc {
+    color: #64748b;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 24rem;
+    margin: 0 auto;
+}
+
+/* Right Side */
+.rightSide {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    overflow-y: auto;
+}
+
+.navBar {
+    width: 100%;
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logoArea {
+    /* margin-right: auto; handled by space-between */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.logoText {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    font-family: var(--font-heading);
+}
+
+.navIcons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.navIconBtn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.navIconBtn:hover {
+    background: #f1f5f9;
+}
+
+
+.formContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    justify-content: center;
+    max-width: 32rem;
+    /* Reduced from 42rem for better focus */
+    margin: 0 auto;
+    width: 100%;
+    padding-bottom: 3rem;
+    min-height: 100vh;
+    /* Ensure full height for centering */
+}
+
+.formHeader {
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+}
+
+.formTitle {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.75rem;
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+}
+
+.formDesc {
+    font-size: 1.125rem;
+    color: #64748b;
+}
+
+.alert {
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #991b1b;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.termsLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+    margin-top: 0.5rem;
+}
+
+.checkboxInput {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.customCheckbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 4px;
+    background: white;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+.checkboxInput:checked+.customCheckbox {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.checkboxIcon {
+    color: white;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.checkboxInput:checked+.customCheckbox .checkboxIcon {
+    opacity: 1;
+}
+
+.termsText {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.link {
+    color: var(--primary-green);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.875rem;
+    margin-top: 2rem;
+    color: #64748b;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes floatDelayed {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@media (min-width: 768px) {
+    .formGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .leftSide {
+        display: flex;
+    }
+
+    .rightSide {
+        width: 50%;
+    }
+}
