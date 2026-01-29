@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌱 Vegan Food Delivery - Authentication Module
 
-## Getting Started
+A modern, responsive authentication system built with **Next.js 14**, featuring a beautiful UI with multi-language support.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)
+![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react)
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication Pages
+- **Login** - Clean, modern login form with email/password validation
+- **Register** - Full registration flow with password strength meter
+- **Forgot Password** - Multi-step password recovery (Email → OTP → Reset)
+
+### 🌍 Multi-Language Support
+- English 🇺🇸
+- Arabic 🇸🇦 (RTL supported)
+- French 🇫🇷
+- German 🇩🇪
+- Spanish 🇪🇸
+
+### 🎨 UI/UX Highlights
+- Responsive design (mobile-first)
+- Beautiful image sliders on auth pages
+- Smooth animations and transitions
+- Accessible (ARIA labels, keyboard navigation)
+- Dark/Light mode ready
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/ammaryasserothman/Vegan-Food-Delivery.git
+
+# Navigate to directory
+cd Vegan-Food-Delivery
+
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/          # Login page
+│   │   ├── register/       # Registration page
+│   │   └── forgot-password/ # Password recovery
+│   ├── layout.tsx          # Root layout
+│   ├── page.tsx            # Redirect to login
+│   └── globals.css         # Global styles
+├── components/
+│   ├── Button.tsx          # Reusable button
+│   ├── Input.tsx           # Form input component
+│   ├── Logo.tsx            # App logo
+│   ├── Icons.tsx           # SVG icons
+│   ├── LanguageSwitcher.tsx # Language dropdown
+│   ├── HelpButton.tsx      # Help/support button
+│   └── PasswordStrengthMeter.tsx
+└── context/
+    └── LanguageContext.tsx # i18n translations
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Technology | Purpose |
+|------------|---------|
+| Next.js 14 | React framework with App Router |
+| TypeScript | Type safety |
+| CSS Modules | Scoped styling |
+| Google Fonts | Inter & Poppins typography |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📸 Screenshots
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Login Page
+Beautiful split-screen design with animated image carousel.
+
+### Register Page  
+Complete registration with real-time password strength feedback.
+
+### Forgot Password
+Multi-step recovery flow with smart email app detection.
+
+---
+
+## 📝 License
+
+This project is for educational/portfolio purposes.
+
+---
+
+## 👤 Author
+
+**Ammar Yasser Othman**
+- GitHub: [@ammaryasserothman](https://github.com/ammaryasserothman)

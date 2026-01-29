@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google"; // import fonts
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/context/CartContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 const inter = Inter({
@@ -18,8 +17,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Vegan Food Delivery",
-  description: "Healthy Vegan Meals, Delivered Fresh",
+  title: "Vegan Food Delivery - Authentication",
+  description: "Secure authentication for Vegan Food Delivery platform",
 };
 
 export default function RootLayout({
@@ -31,9 +30,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${poppins.variable}`}>
         <LanguageProvider>
-          <CartProvider>
-            {children}
-          </CartProvider>
+          {children}
         </LanguageProvider>
       </body>
     </html>
